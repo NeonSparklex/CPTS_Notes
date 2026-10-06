@@ -142,7 +142,7 @@ Get-ChildItem C:\Users -Directory | ForEach-Object {
 ### User DPAPI master-key path
 
 ```text
-C:\Users\<USERNAME>\AppData\Roaming\Microsoft\Protect\<SID>\
+C:\Users\<USERNAME>\AppData\Roaming\Microsoft\Protect\<SID>:\\
 ```
 
 - [ ] Check the `Protect` directory for DPAPI master-key material.
