@@ -271,7 +271,7 @@ Capabilities?
   |-- YES --> capability abuse -> root
   |
   v
-Writable cron/logrotate?
+Writable cron/logrotate (must also check with pspy)?
   |-- YES --> modify privileged task -> root
   |
   v
