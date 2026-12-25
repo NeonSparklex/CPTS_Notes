@@ -184,7 +184,7 @@
 ## 13. Credential hunting
 
 ### Check
-- [ ] Search home directories, configs, scripts, history and application files.
+- [ ] Search home directories, mail box, configs, scripts, history and application files.
 - [ ] Look for passwords, private keys, API tokens and service credentials.
 - [ ] Check for Kerberos keytabs.
 
