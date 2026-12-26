@@ -26,3 +26,5 @@ printf 'install:\n\t/bin/cat /root/proof.txt' > Makefile
 [After making the file, the flag appears in stout]
 
 ```
+
+BitForge (PG): If you found that the .git directory is exposed and accessible to you, you may clone it locally and hunt any credentials that appeared in the commits (that include prievious commits, even if they are removed, you can use git log and git )
