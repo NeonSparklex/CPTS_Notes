@@ -1,0 +1,1 @@
+Sometimes, we are able to discover that some websites have its .git directory accesible to us, if we found .git directory or any similar stuff, we can use git-dumper to dump its content then use git to interact with it locally, tyhi
