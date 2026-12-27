@@ -8,3 +8,13 @@ Common Actions:
 ```
 psql -h <serverip> -p <port> -U <username>
 ```
+
+-Using psql to execute shell command (require `pg_execute_server_program`)
+
+-Viewing its output:
+```
+CREATE TABLE cmd_output (line text);
+COPY cmd_output FROM PROGRAM 'id';
+SELECT * FROM cmd_output;
+```
+
