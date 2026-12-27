@@ -59,4 +59,14 @@ socks5 127.0.0.1 <port>
 proxychains xfreerdp /v:<ip> /u:<user> /p:<password>
 ```
 
+It is also possible to use chisel to expose a service only available on target machine internally (127.0.0.1:8080) to us, for example if our IP is 192.168.45.242, and on target machine a service is only available at 127.0.0.1:8080:
+
+```
+1. Start a chisel server
+(kali)./chisel server -p 12000 --reverse
+2. Connect back to our server from victim, also designate a port on out target system to forward to the local service
+(victim)./chisel 192.168.45.242:12000 R:8080:192.168.45.242:8080
+
+In the above setup, any traffic sent to 
+```
 Note: Ligolo-ng rarely fails and Chisel is the most modern and used one amongst the taught tools, if sadly any other tools is needed, refer to https://academy.hackthebox.com/app/module/158
