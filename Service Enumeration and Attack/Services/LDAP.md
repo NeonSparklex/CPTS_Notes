@@ -10,4 +10,14 @@ Perform a base attribute enumeration:
 ```
 ldapsearch -x -H ldap://<ip> -s base
 ```
-Note down namingcontexts and dnsHostName**
+Note down namingcontexts and dnsHostName, we can also only search for them with:
+```
+ldapsearch -x -H ldap://<ip> -s base namingcontexts  
+ldapsearch -x -H ldap://<ip> -s base dnsHostName
+```
+Next, we can start enumerate users:
+```
+ldapsearch -x -H ldap://<ip> -b "<dc-naming-contexts(first line)" "(objectClass=user)" sAMAccountName description
+
+Example: ldapsearch -x -H ldap://192.168.201.122 -b "dc=hutch,dc=offsec" "(objectClass=user)" sAMAccountName description
+```
